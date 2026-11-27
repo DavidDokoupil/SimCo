@@ -92,6 +92,13 @@ of states is 71 062 for SimCo-Degen and 59 611 for SimCo, mostly because of one 
 states). Contrary to the published statement, SimCo-Degen therefore does not produce consistently larger complements
 than SimCo on SYNTCOMP.
 
+The table of timeouts and out-of-memory cases in the paper also counted every run that ended with an error
+as out of memory (MO). For Kofola on SYNTCOMP, 8 of the 67 such runs are crashes of the Kofola version used
+(`Error: unordered_map::at`, fixed in later versions of Kofola), on the inputs 72, 77, 78, 108, 114, 116, 117
+and 119; the other 59 ran out of memory (`std::bad_alloc`; checked by rerunning them with the paper's
+settings). The corrected version of the paper therefore calls this category MO+E (out of memory or another
+error).
+
 ## License
 
 GNU General Public License v3.0 (`LICENSE`).
