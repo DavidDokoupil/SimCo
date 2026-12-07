@@ -96,8 +96,8 @@ The table of timeouts and out-of-memory cases in the paper also counted every ru
 as out of memory (MO). For Kofola on SYNTCOMP, 8 of the 67 such runs are crashes of the Kofola version used
 (`Error: unordered_map::at`, fixed in later versions of Kofola), on the inputs 72, 77, 78, 108, 114, 116, 117
 and 119; the other 59 ran out of memory (`std::bad_alloc`; checked by rerunning them with the paper's
-settings). The corrected version of the paper therefore calls this category MO+E (out of memory or another
-error).
+settings). The corrected version of the paper therefore lists the crashes separately in the table, and the
+plots label this category MO+C (out of memory or crash).
 
 ## License
 
