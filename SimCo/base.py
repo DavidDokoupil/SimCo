@@ -9,6 +9,16 @@ class Base(ABC):
     def __init__(self, input, flags):
         self.input = spot.scc_filter(input)
 
+        # Every infinite run is accepting: the input has acceptance 't', or
+        # scc_filter() simplified the condition to 't' because every cycle is
+        # accepting (e.g. Inf(0) on a weak automaton).  The construction needs
+        # at least one colour, so use Inf(0) with every edge coloured.
+        if self.input.acc().is_t():
+            self.input.set_buchi()
+            self.input.prop_state_acc(spot.trival.maybe())
+            for e in self.input.edges():
+                e.acc = spot.mark_t([0])
+
         self.flags = flags
 
         # Input Acceptance Processing
